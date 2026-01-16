@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SystemLoginn.MainWindow"
+        Width="900" Height="600"
+        Title="SystemLogin">
+
+    <Grid RowDefinitions="Auto,*" Margin="10">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button x:Name="LogoutButton" Content="Logout" IsVisible="False" Click="LogoutButton_OnClick"/>
+            <Button Content="Clear log" Click="ClearLogButton_OnClick"/>
+            <Button Content="Recreate database" Click="RecreateDatabaseButton_OnClick"/>
+        </StackPanel>
+
+        <TabControl x:Name="TabControl" Grid.Row="1">
+            <TabItem x:Name="LoginTab" Header="Login">
+                <Grid RowDefinitions="Auto,Auto,Auto,*"
+                      ColumnDefinitions="Auto,*"
+                      RowSpacing="10"
+                      ColumnSpacing="10"
+                      Margin="10">
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Username:" VerticalAlignment="Center"/>
+                    <TextBox   Grid.Row="0" Grid.Column="1" x:Name="LoginUsername" Watermark="Group6@dtu.dk"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Password:" VerticalAlignment="Center"/>
+                    <TextBox   Grid.Row="1" Grid.Column="1" x:Name="LoginPassword"/>
+
+                    <Button    Grid.Row="2" Grid.Column="1" Content="Login" Width="120" Click="LoginButton_OnClick"/>
+
+                    <TextBox   Grid.Row="3" Grid.ColumnSpan="2"
+                               x:Name="LogOutput"
+                               AcceptsReturn="True"
+                               IsReadOnly="True"
+                               Height="250"/>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="RobotTab" Header="Robot" IsVisible="False">
+                <StackPanel Margin="10" Spacing="10">
+                    <TextBlock Text="Login succesfuld Tryk 'Run robot' for at starte." FontSize="18"/>
+                    <Button Content="Run robot" Width="160" Click="RunRobotButton_OnClick"/>
+                </StackPanel>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
